@@ -1,7 +1,7 @@
 // ─── Base URL ─────────────────────────────────────────────────────────────────
 // In development, the Vite dev server runs on a different port from the backend.
 // VITE_API_URL can be set in a .env file at the project root, e.g.:
-//   VITE_API_URL=http://localhost:3001
+//   VITE_API_URL=https://fee-management-gerb.onrender.com
 // If not set, falls back to '' (same origin — works when served by Express in production).
 const BASE_URL = (import.meta.env.VITE_API_URL as string) || '';
 
