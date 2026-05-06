@@ -4,6 +4,7 @@ const pool = require('./db');
 
 // ─── Fee structure ────────────────────────────────────────────────────────────
 const FEE_TABLE = {
+  '4th': 500,
   '5th': 500,
   '6th': 600,
   '7th': 700,
@@ -15,7 +16,7 @@ const FEE_TABLE = {
 // ─── Student list — fill in name and standard only ───────────────────────────
 // The script automatically assigns monthly_fee and total_annual_fee.
 // Add as many students as you need. Standard must be one of:
-//   '5th' | '6th' | '7th' | '8th' | '9th' | '10th'
+//   '4th' | '5th' | '6th' | '7th' | '8th' | '9th' | '10th'
 const students = [
   // You can add default students here if you ever need to reset your database,
   // otherwise, manage students directly from the Dashboard.

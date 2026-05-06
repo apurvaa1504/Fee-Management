@@ -10,7 +10,7 @@ export function AllStudents() {
   const [error, setError] = useState<string | null>(null);
   const [selectedStandard, setSelectedStandard] = useState('All');
 
-  const standards = ['All', '5th', '6th', '7th', '8th', '9th', '10th'];
+  const standards = ['All', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
 
   useEffect(() => {
     api
@@ -45,11 +45,10 @@ export function AllStudents() {
               <button
                 key={std}
                 onClick={() => setSelectedStandard(std)}
-                className={`px-5 py-2 rounded-full border-2 transition-all ${
-                  selectedStandard === std
+                className={`px-5 py-2 rounded-full border-2 transition-all ${selectedStandard === std
                     ? 'bg-[#1a2e4a] text-white border-[#1a2e4a]'
                     : 'bg-white text-[#1a2e4a] border-[#1a2e4a] hover:bg-gray-50'
-                }`}
+                  }`}
               >
                 {std}
               </button>
@@ -109,9 +108,8 @@ export function AllStudents() {
                           </td>
                           <td className="py-4 px-4">₹{student.total_paid.toLocaleString()}</td>
                           <td
-                            className={`py-4 px-4 font-bold ${
-                              student.balance > 0 ? 'text-[#e74c3c]' : 'text-[#2ecc71]'
-                            }`}
+                            className={`py-4 px-4 font-bold ${student.balance > 0 ? 'text-[#e74c3c]' : 'text-[#2ecc71]'
+                              }`}
                           >
                             ₹{student.balance.toLocaleString()}
                           </td>

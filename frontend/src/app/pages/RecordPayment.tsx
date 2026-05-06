@@ -96,7 +96,7 @@ export function RecordPayment() {
   };
 
   // Group students by standard for the dropdown optgroups
-  const standardGroups = ['5th', '6th', '7th', '8th', '9th', '10th'];
+  const standardGroups = ['4th', '5th', '6th', '7th', '8th', '9th', '10th'];
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -222,11 +222,10 @@ export function RecordPayment() {
                         <button
                           type="button"
                           onClick={() => setMode('cash')}
-                          className={`flex-1 px-4 py-3 rounded-lg border-2 transition-all ${
-                            mode === 'cash'
+                          className={`flex-1 px-4 py-3 rounded-lg border-2 transition-all ${mode === 'cash'
                               ? 'bg-[#1a2e4a] text-white border-[#1a2e4a]'
                               : 'bg-white text-[#1a2e4a] border-[#1a2e4a]'
-                          }`}
+                            }`}
                           disabled={isFullyPaid}
                         >
                           💵 Cash
@@ -234,11 +233,10 @@ export function RecordPayment() {
                         <button
                           type="button"
                           onClick={() => setMode('online')}
-                          className={`flex-1 px-4 py-3 rounded-lg border-2 transition-all ${
-                            mode === 'online'
+                          className={`flex-1 px-4 py-3 rounded-lg border-2 transition-all ${mode === 'online'
                               ? 'bg-[#1a2e4a] text-white border-[#1a2e4a]'
                               : 'bg-white text-[#1a2e4a] border-[#1a2e4a]'
-                          }`}
+                            }`}
                           disabled={isFullyPaid}
                         >
                           📱 Online
@@ -271,11 +269,10 @@ export function RecordPayment() {
                     {/* Submit button */}
                     <button
                       type="submit"
-                      className={`w-full h-12 rounded-lg transition-all ${
-                        isFullyPaid || submitting
+                      className={`w-full h-12 rounded-lg transition-all ${isFullyPaid || submitting
                           ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                           : 'bg-[#1a2e4a] text-white hover:bg-[#152338]'
-                      }`}
+                        }`}
                       disabled={isFullyPaid || submitting}
                     >
                       {submitting ? 'Recording…' : 'Record Payment'}

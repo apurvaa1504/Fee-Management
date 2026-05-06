@@ -17,7 +17,7 @@ export function Dashboard() {
   const [error, setError] = useState<string | null>(null);
 
   const [newStudentName, setNewStudentName] = useState('');
-  const [newStudentStandard, setNewStudentStandard] = useState('5th');
+  const [newStudentStandard, setNewStudentStandard] = useState('4th');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const fetchData = () => {
@@ -42,7 +42,7 @@ export function Dashboard() {
     try {
       await api.addStudent({ name: newStudentName, standard: newStudentStandard });
       setNewStudentName('');
-      setNewStudentStandard('5th');
+      setNewStudentStandard('4th');
       fetchData();
     } catch (err: any) {
       alert(`Error adding student: ${err.message}`);
@@ -194,6 +194,7 @@ export function Dashboard() {
                     onChange={(e) => setNewStudentStandard(e.target.value)}
                     className="w-full sm:w-32 px-4 py-2 border border-gray-200 rounded outline-none focus:border-[#3498db] bg-white"
                   >
+                    <option value="4th">4th</option>
                     <option value="5th">5th</option>
                     <option value="6th">6th</option>
                     <option value="7th">7th</option>

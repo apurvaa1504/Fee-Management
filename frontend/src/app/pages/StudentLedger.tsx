@@ -41,7 +41,7 @@ export function StudentLedger() {
       .finally(() => setLedgerLoading(false));
   }, [selectedStudentId]);
 
-  const standardGroups = ['5th', '6th', '7th', '8th', '9th', '10th'];
+  const standardGroups = ['4th', '5th', '6th', '7th', '8th', '9th', '10th'];
 
   // Map ledger month status to StatusBadge key
   const monthStatusKey = (status: string) => {

@@ -177,21 +177,30 @@ router.get('/:id/ledger', async (req, res) => {
 // ─── POST /api/students ───────────────────────────────────────────────────────
 router.post('/', async (req, res) => {
   const { name, standard } = req.body;
-  
+
   if (!name || !standard) {
     return res.status(400).json({ error: 'Name and standard are required' });
   }
 
   const FEE_TABLE = {
+    '4th': 500,
+    '4': 500,
     '5th': 500,
+    '5': 500,
     '6th': 600,
+    '6': 600,
     '7th': 700,
+    '7': 700,
     '8th': 700,
+    '8': 700,
     '9th': 800,
+    '9': 800,
     '10th': 800,
+    '10': 800,
   };
 
-  const monthly_fee = FEE_TABLE[standard] || 1000;
+  const monthly_fee = FEE_TABLE[standard] || FEE_TABLE[String(standard).toLowerCase().trim()] || 500;
+  console.log(`[DEBUG] Adding student: ${name}, standard: ${standard}, assigned fee: ${monthly_fee}`);
   const total_annual_fee = monthly_fee * 10;
   const academic_year = '2025-26';
 
@@ -217,14 +226,14 @@ router.delete('/:id', async (req, res) => {
   try {
     // 1. Delete associated payments to avoid foreign key violations
     await pool.query('DELETE FROM payments WHERE student_id = $1', [studentId]);
-    
+
     // 2. Delete the student
     const result = await pool.query('DELETE FROM students WHERE id = $1 RETURNING id', [studentId]);
-    
+
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'Student not found' });
     }
-    
+
     res.json({ message: 'Student deleted successfully', id: studentId });
   } catch (err) {
     console.error('DELETE /api/students/:id error:', err);
