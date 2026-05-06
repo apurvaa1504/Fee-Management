@@ -54,7 +54,7 @@ export function StudentLedger() {
     <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 pt-24 pb-8 px-8">
+      <main className="flex-1 pt-24 pb-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <h1 className="text-[28px] text-[#1a2e4a] mb-8 m-0">Student Ledger</h1>
 

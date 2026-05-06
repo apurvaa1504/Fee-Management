@@ -104,13 +104,13 @@ export function RecordPayment() {
 
       {toast && <Toast message={toast} onClose={() => setToast(null)} />}
 
-      <main className="flex-1 pt-24 pb-8 px-8">
+      <main className="flex-1 pt-24 pb-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <h1 className="text-[28px] text-[#1a2e4a] mb-8 m-0">Record a Payment</h1>
 
           <div className="max-w-[600px] mx-auto">
             <div
-              className="bg-white rounded-xl p-10"
+              className="bg-white rounded-xl p-6 sm:p-10"
               style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
             >
               {studentsError && (
@@ -163,7 +163,7 @@ export function RecordPayment() {
                       </div>
                     ) : (
                       <div className="mb-6 bg-[#eef2f7] rounded-lg p-4">
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <p className="text-gray-600 mb-1 m-0">Monthly Fee</p>
                             <p className="text-[#1a2e4a] font-semibold m-0">
@@ -188,7 +188,7 @@ export function RecordPayment() {
                               ₹{balanceRemaining.toLocaleString()}
                             </p>
                           </div>
-                          <div className="col-span-2">
+                          <div className="sm:col-span-2">
                             <p className="text-gray-600 mb-1 m-0">Months Settled</p>
                             <p className="text-[#1a2e4a] font-semibold m-0">
                               {monthsSettled} / 10

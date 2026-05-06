@@ -36,11 +36,11 @@ export function AllStudents() {
     <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 pt-24 pb-8 px-8">
+      <main className="flex-1 pt-24 pb-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <h1 className="text-[28px] text-[#1a2e4a] mb-6 m-0">All Students</h1>
 
-          <div className="flex gap-3 mb-6">
+          <div className="flex flex-wrap gap-3 mb-6">
             {standards.map((std) => (
               <button
                 key={std}

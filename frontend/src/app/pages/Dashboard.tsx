@@ -67,9 +67,9 @@ export function Dashboard() {
     <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 pt-24 pb-8 px-8">
+      <main className="flex-1 pt-24 pb-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-2">
             <h1 className="text-[28px] text-[#1a2e4a] m-0">Dashboard</h1>
             <p className="text-gray-600 m-0">{today}</p>
           </div>
@@ -88,7 +88,7 @@ export function Dashboard() {
 
           {data && (
             <>
-              <div className="grid grid-cols-3 gap-6 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div
                   className="bg-white rounded-xl p-6 relative"
                   style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
@@ -180,7 +180,7 @@ export function Dashboard() {
                   <div className="w-2 h-2 rounded-full bg-[#3498db]"></div>
                 </div>
 
-                <form onSubmit={handleAddStudent} className="flex gap-4 mb-8 bg-[#f8fafc] p-4 rounded-lg border border-gray-100">
+                <form onSubmit={handleAddStudent} className="flex flex-col sm:flex-row gap-4 mb-8 bg-[#f8fafc] p-4 rounded-lg border border-gray-100">
                   <input
                     type="text"
                     placeholder="Student Name"
@@ -192,7 +192,7 @@ export function Dashboard() {
                   <select
                     value={newStudentStandard}
                     onChange={(e) => setNewStudentStandard(e.target.value)}
-                    className="w-32 px-4 py-2 border border-gray-200 rounded outline-none focus:border-[#3498db] bg-white"
+                    className="w-full sm:w-32 px-4 py-2 border border-gray-200 rounded outline-none focus:border-[#3498db] bg-white"
                   >
                     <option value="5th">5th</option>
                     <option value="6th">6th</option>
