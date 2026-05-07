@@ -36,7 +36,16 @@ router.get('/', async (req, res) => {
     `);
     const total_collected_this_month = collectedResult.rows[0].total;
 
-    // 2. All students with their total_paid
+    // 2. Total cash and online amounts
+    const modeTotalsResult = await pool.query(`
+      SELECT 
+        COALESCE(SUM(amount) FILTER (WHERE mode = 'cash'), 0)::int AS cash_total,
+        COALESCE(SUM(amount) FILTER (WHERE mode = 'online'), 0)::int AS online_total
+      FROM payments
+    `);
+    const { cash_total, online_total } = modeTotalsResult.rows[0];
+
+    // 3. All students with their total_paid
     const studentsResult = await pool.query(`
       SELECT
         s.id, s.name, s.standard, s.monthly_fee, s.total_annual_fee,
@@ -48,7 +57,7 @@ router.get('/', async (req, res) => {
     `);
     const students = studentsResult.rows;
 
-    // 3. Derived counts
+    // 4. Derived counts
     const elapsed = monthsElapsed();
 
     let fully_paid_count = 0;
@@ -79,6 +88,8 @@ router.get('/', async (req, res) => {
 
     res.json({
       total_collected_this_month,
+      total_cash_amount: cash_total,
+      total_online_amount: online_total,
       fully_paid_count,
       total_pending,
       defaulters,

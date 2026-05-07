@@ -88,14 +88,14 @@ export function Dashboard() {
 
           {data && (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-8">
                 <div
                   className="bg-white rounded-xl p-6 relative"
                   style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                 >
                   <div className="absolute top-6 right-6 text-3xl">💰</div>
-                  <p className="text-gray-600 mb-2 m-0">Total Collected This Month</p>
-                  <p className="text-[32px] text-[#1a2e4a] font-bold m-0">
+                  <p className="text-gray-600 mb-2 m-0">Monthly Collection</p>
+                  <p className="text-[28px] text-[#1a2e4a] font-bold m-0">
                     ₹{data.total_collected_this_month.toLocaleString()}
                   </p>
                 </div>
@@ -104,9 +104,31 @@ export function Dashboard() {
                   className="bg-white rounded-xl p-6 relative"
                   style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                 >
+                  <div className="absolute top-6 right-6 text-3xl">💵</div>
+                  <p className="text-gray-600 mb-2 m-0">Total Cash</p>
+                  <p className="text-[28px] text-[#27ae60] font-bold m-0">
+                    ₹{data.total_cash_amount.toLocaleString()}
+                  </p>
+                </div>
+
+                <div
+                  className="bg-white rounded-xl p-6 relative"
+                  style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
+                >
+                  <div className="absolute top-6 right-6 text-3xl">💳</div>
+                  <p className="text-gray-600 mb-2 m-0">Total Online</p>
+                  <p className="text-[28px] text-[#8e44ad] font-bold m-0">
+                    ₹{data.total_online_amount.toLocaleString()}
+                  </p>
+                </div>
+
+                <div
+                  className="bg-white rounded-xl p-6 relative"
+                  style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
+                >
                   <div className="absolute top-6 right-6 text-3xl">✅</div>
-                  <p className="text-gray-600 mb-2 m-0">Fully Paid Students</p>
-                  <p className="text-[32px] text-[#2ecc71] font-bold m-0">
+                  <p className="text-gray-600 mb-2 m-0">Fully Paid</p>
+                  <p className="text-[28px] text-[#2ecc71] font-bold m-0">
                     {data.fully_paid_count}
                   </p>
                 </div>
@@ -116,8 +138,8 @@ export function Dashboard() {
                   style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
                 >
                   <div className="absolute top-6 right-6 text-3xl">⏳</div>
-                  <p className="text-gray-600 mb-2 m-0">Total Pending Amount</p>
-                  <p className="text-[32px] text-[#e74c3c] font-bold m-0">
+                  <p className="text-gray-600 mb-2 m-0">Total Pending</p>
+                  <p className="text-[28px] text-[#e74c3c] font-bold m-0">
                     ₹{data.total_pending.toLocaleString()}
                   </p>
                 </div>

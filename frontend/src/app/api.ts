@@ -41,6 +41,8 @@ export interface LedgerResponse {
 
 export interface DashboardResponse {
   total_collected_this_month: number;
+  total_cash_amount: number;
+  total_online_amount: number;
   fully_paid_count: number;
   total_pending: number;
   defaulters: {
