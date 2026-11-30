@@ -47,6 +47,7 @@ export function StudentLedger() {
   const monthStatusKey = (status: string) => {
     if (status === 'Paid') return 'paid' as const;
     if (status === 'Partial') return 'partial' as const;
+    if (status === 'Not Applicable') return 'not-applicable' as const;
     return 'pending' as const;
   };
 
@@ -115,6 +116,64 @@ export function StudentLedger() {
           {/* Ledger data */}
           {ledger && (
             <div className="space-y-6">
+              {/* Student Fee Summary */}
+              <div
+                className="bg-white rounded-xl p-6"
+                style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h2 className="text-[20px] text-[#1a2e4a] m-0">
+                      {ledger.student.name} — {ledger.student.standard}
+                    </h2>
+                    {((ledger.student.joining_month && ledger.student.joining_month !== 'June') ||
+                      (ledger.student.ending_month && ledger.student.ending_month !== 'March')) && (
+                      <p className="text-sm text-gray-600 mt-1 mb-0">
+                        Fee applicable:{' '}
+                        <strong>
+                          {ledger.student.joining_month || 'June'} – {ledger.student.ending_month || 'March'}
+                        </strong>{' '}
+                        ({ledger.student.applicable_months ?? Math.round(ledger.student.total_annual_fee / ledger.student.monthly_fee)} months
+                        {ledger.student.ending_month && ledger.student.ending_month !== 'March'
+                          ? ` • Left after ${ledger.student.ending_month}`
+                          : ''}
+                        )
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#f8fafc] rounded-lg p-4">
+                  <div>
+                    <p className="text-gray-600 text-sm mb-1 m-0">Monthly Fee</p>
+                    <p className="text-[#1a2e4a] font-semibold m-0">
+                      ₹{ledger.student.monthly_fee.toLocaleString()}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600 text-sm mb-1 m-0">Total Annual Fee</p>
+                    <p className="text-[#1a2e4a] font-semibold m-0">
+                      ₹{ledger.student.total_annual_fee.toLocaleString()}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600 text-sm mb-1 m-0">Total Paid</p>
+                    <p className="text-[#1a8a4a] font-semibold m-0">
+                      ₹{ledger.student.total_paid.toLocaleString()}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600 text-sm mb-1 m-0">Balance</p>
+                    <p
+                      className={`font-semibold m-0 ${
+                        ledger.student.balance > 0 ? 'text-[#e74c3c]' : 'text-[#2ecc71]'
+                      }`}
+                    >
+                      ₹{ledger.student.balance.toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               {/* Payment Transactions */}
               <div
                 className="bg-white rounded-xl p-6"
@@ -194,21 +253,28 @@ export function StudentLedger() {
                       </tr>
                     </thead>
                     <tbody>
-                      {ledger.months.map((row, index) => (
-                        <tr
-                          key={row.month}
-                          className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}
-                        >
-                          <td className="py-3 px-4">{row.month}</td>
-                          <td className="py-3 px-4">₹{row.fee_due.toLocaleString()}</td>
-                          <td className="py-3 px-4">
-                            ₹{row.amount_settled.toLocaleString()}
-                          </td>
-                          <td className="py-3 px-4">
-                            <StatusBadge status={monthStatusKey(row.status)} />
-                          </td>
-                        </tr>
-                      ))}
+                      {ledger.months.map((row, index) => {
+                        const isNotApplicable = row.status === 'Not Applicable';
+                        return (
+                          <tr
+                            key={row.month}
+                            className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}
+                          >
+                            <td className={`py-3 px-4 ${isNotApplicable ? 'text-gray-400' : ''}`}>
+                              {row.month}
+                            </td>
+                            <td className={`py-3 px-4 ${isNotApplicable ? 'text-gray-400' : ''}`}>
+                              {isNotApplicable ? '—' : `₹${row.fee_due.toLocaleString()}`}
+                            </td>
+                            <td className={`py-3 px-4 ${isNotApplicable ? 'text-gray-400' : ''}`}>
+                              {isNotApplicable ? '—' : `₹${row.amount_settled.toLocaleString()}`}
+                            </td>
+                            <td className="py-3 px-4">
+                              <StatusBadge status={monthStatusKey(row.status)} />
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

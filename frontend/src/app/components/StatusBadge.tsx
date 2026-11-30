@@ -36,6 +36,11 @@ export function StatusBadge({ status }: StatusBadgeProps) {
       text: '#c0392b',
       label: 'Pending',
     },
+    'not-applicable': {
+      bg: '#f1f5f9',
+      text: '#64748b',
+      label: 'Not Applicable',
+    },
   };
 
   const style = config[status];

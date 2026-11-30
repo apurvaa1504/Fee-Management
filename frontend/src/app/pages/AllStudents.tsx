@@ -100,11 +100,28 @@ export function AllStudents() {
                           className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}
                         >
                           <td className="py-4 px-4">{index + 1}</td>
-                          <td className="py-4 px-4">{student.name}</td>
+                          <td className="py-4 px-4">
+                            <div>{student.name}</div>
+                            {((student.joining_month && student.joining_month !== 'June') ||
+                              (student.ending_month && student.ending_month !== 'March')) && (
+                              <div className="text-xs text-gray-500">
+                                {student.joining_month && student.joining_month !== 'June' && student.ending_month && student.ending_month !== 'March'
+                                  ? `${student.joining_month} – ${student.ending_month}`
+                                  : student.joining_month && student.joining_month !== 'June'
+                                    ? `Joined ${student.joining_month}`
+                                    : `Left after ${student.ending_month}`}
+                              </div>
+                            )}
+                          </td>
                           <td className="py-4 px-4">{student.standard}</td>
                           <td className="py-4 px-4">₹{student.monthly_fee.toLocaleString()}</td>
                           <td className="py-4 px-4">
-                            ₹{student.total_annual_fee.toLocaleString()}
+                            <div>₹{student.total_annual_fee.toLocaleString()}</div>
+                            {student.applicable_months !== undefined && student.applicable_months < 10 && (
+                              <div className="text-xs text-gray-500">
+                                {student.applicable_months} months
+                              </div>
+                            )}
                           </td>
                           <td className="py-4 px-4">₹{student.total_paid.toLocaleString()}</td>
                           <td

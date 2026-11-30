@@ -22,6 +22,8 @@ const students = [
   // otherwise, manage students directly from the Dashboard.
 ];
 
+const { normalizeJoiningMonth, normalizeEndingMonth, calculateTotalAnnualFee } = require('./feeUtils');
+
 // ─── Seed ─────────────────────────────────────────────────────────────────────
 async function seed() {
   console.log('🌱 Seeding students...\n');
@@ -34,15 +36,17 @@ async function seed() {
       continue;
     }
 
-    const total_annual_fee = monthly_fee * 10;
+    const joining_month = normalizeJoiningMonth(student.joining_month) || 'June';
+    const ending_month = normalizeEndingMonth(student.ending_month) || 'March';
+    const total_annual_fee = calculateTotalAnnualFee(monthly_fee, joining_month, ending_month);
 
     try {
       const result = await pool.query(
-        `INSERT INTO students (name, standard, monthly_fee, total_annual_fee, academic_year)
-         VALUES ($1, $2, $3, $4, '2025-26')
+        `INSERT INTO students (name, standard, monthly_fee, total_annual_fee, academic_year, joining_month, ending_month)
+         VALUES ($1, $2, $3, $4, '2025-26', $5, $6)
          ON CONFLICT DO NOTHING
-         RETURNING id, name, standard, monthly_fee, total_annual_fee`,
-        [student.name, student.standard, monthly_fee, total_annual_fee]
+         RETURNING id, name, standard, monthly_fee, total_annual_fee, joining_month, ending_month`,
+        [student.name, student.standard, monthly_fee, total_annual_fee, joining_month, ending_month]
       );
 
       if (result.rows.length > 0) {

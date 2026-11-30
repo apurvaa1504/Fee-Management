@@ -17,7 +17,7 @@ export interface Payment {
   recordedAt: string;
 }
 
-export type PaymentStatus = 'paid' | 'partial' | 'pending';
+export type PaymentStatus = 'paid' | 'partial' | 'pending' | 'not-applicable';
 
 export interface MonthlyBreakdown {
   month: string;

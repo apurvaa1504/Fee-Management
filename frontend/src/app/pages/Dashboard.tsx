@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { api, DashboardResponse, StudentSummary } from '../api';
+import { api, ACADEMIC_MONTHS, DashboardResponse, StudentSummary } from '../api';
 
 export function Dashboard() {
   const today = new Date().toLocaleDateString('en-US', {
@@ -18,7 +18,9 @@ export function Dashboard() {
 
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentStandard, setNewStudentStandard] = useState('4th');
+  const [newStudentJoiningMonth, setNewStudentJoiningMonth] = useState('June');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [updatingStudentId, setUpdatingStudentId] = useState<number | null>(null);
 
   const fetchData = () => {
     setLoading(true);
@@ -40,14 +42,34 @@ export function Dashboard() {
     if (!newStudentName.trim()) return;
     setIsSubmitting(true);
     try {
-      await api.addStudent({ name: newStudentName, standard: newStudentStandard });
+      await api.addStudent({
+        name: newStudentName,
+        standard: newStudentStandard,
+        joining_month: newStudentJoiningMonth,
+      });
       setNewStudentName('');
       setNewStudentStandard('4th');
+      setNewStudentJoiningMonth('June');
       fetchData();
     } catch (err: any) {
       alert(`Error adding student: ${err.message}`);
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleFeePeriodChange = async (
+    id: number,
+    payload: { joining_month?: string; ending_month?: string }
+  ) => {
+    setUpdatingStudentId(id);
+    try {
+      await api.updateStudentFeePeriod(id, payload);
+      fetchData();
+    } catch (err: any) {
+      alert(`Error updating fee period: ${err.message}`);
+    } finally {
+      setUpdatingStudentId(null);
     }
   };
 
@@ -224,6 +246,18 @@ export function Dashboard() {
                     <option value="9th">9th</option>
                     <option value="10th">10th</option>
                   </select>
+                  <select
+                    value={newStudentJoiningMonth}
+                    onChange={(e) => setNewStudentJoiningMonth(e.target.value)}
+                    aria-label="Fee applicable from month"
+                    className="w-full sm:w-44 px-4 py-2 border border-gray-200 rounded outline-none focus:border-[#3498db] bg-white"
+                  >
+                    {ACADEMIC_MONTHS.map((m) => (
+                      <option key={m} value={m}>
+                        From {m}
+                      </option>
+                    ))}
+                  </select>
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -239,27 +273,71 @@ export function Dashboard() {
                       <tr className="border-b border-gray-200">
                         <th className="text-left py-3 px-4 text-[#1a2e4a]">Name</th>
                         <th className="text-left py-3 px-4 text-[#1a2e4a]">Standard</th>
+                        <th className="text-left py-3 px-4 text-[#1a2e4a]">Fee From</th>
+                        <th className="text-left py-3 px-4 text-[#1a2e4a]">Fee Till</th>
                         <th className="text-left py-3 px-4 text-[#1a2e4a]">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {students.map((student) => (
-                        <tr key={student.id} className="border-b border-gray-100 hover:bg-[#f8fafc]">
-                          <td className="py-3 px-4">{student.name}</td>
-                          <td className="py-3 px-4">{student.standard}</td>
-                          <td className="py-3 px-4">
-                            <button
-                              onClick={() => handleDeleteStudent(student.id, student.name)}
-                              className="text-[#e74c3c] hover:text-[#c0392b] font-medium text-sm transition-colors"
-                            >
-                              Delete
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
+                      {students.map((student) => {
+                        const startIdx = ACADEMIC_MONTHS.indexOf(
+                          (student.joining_month || 'June') as (typeof ACADEMIC_MONTHS)[number]
+                        );
+                        const endIdx = ACADEMIC_MONTHS.indexOf(
+                          (student.ending_month || 'March') as (typeof ACADEMIC_MONTHS)[number]
+                        );
+                        return (
+                          <tr key={student.id} className="border-b border-gray-100 hover:bg-[#f8fafc]">
+                            <td className="py-3 px-4">{student.name}</td>
+                            <td className="py-3 px-4">{student.standard}</td>
+                            <td className="py-3 px-4">
+                              <select
+                                value={student.joining_month || 'June'}
+                                onChange={(e) =>
+                                  handleFeePeriodChange(student.id, { joining_month: e.target.value })
+                                }
+                                disabled={updatingStudentId === student.id}
+                                aria-label={`Fee from month for ${student.name}`}
+                                className="px-2 py-1 border border-gray-200 rounded bg-white text-sm outline-none focus:border-[#3498db] disabled:opacity-50"
+                              >
+                                {ACADEMIC_MONTHS.map((m, idx) => (
+                                  <option key={m} value={m} disabled={endIdx !== -1 && idx > endIdx}>
+                                    {m}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+                            <td className="py-3 px-4">
+                              <select
+                                value={student.ending_month || 'March'}
+                                onChange={(e) =>
+                                  handleFeePeriodChange(student.id, { ending_month: e.target.value })
+                                }
+                                disabled={updatingStudentId === student.id}
+                                aria-label={`Fee till month for ${student.name}`}
+                                className="px-2 py-1 border border-gray-200 rounded bg-white text-sm outline-none focus:border-[#3498db] disabled:opacity-50"
+                              >
+                                {ACADEMIC_MONTHS.map((m, idx) => (
+                                  <option key={m} value={m} disabled={startIdx !== -1 && idx < startIdx}>
+                                    {m}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+                            <td className="py-3 px-4">
+                              <button
+                                onClick={() => handleDeleteStudent(student.id, student.name)}
+                                className="text-[#e74c3c] hover:text-[#c0392b] font-medium text-sm transition-colors"
+                              >
+                                Delete
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
                       {students.length === 0 && (
                         <tr>
-                          <td colSpan={3} className="py-4 text-center text-gray-500">
+                          <td colSpan={5} className="py-4 text-center text-gray-500">
                             No students found.
                           </td>
                         </tr>

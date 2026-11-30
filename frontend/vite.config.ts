@@ -32,7 +32,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': 'https://fee-management-gerb.onrender.com',
+      '/api': 'http://localhost:3001',
     },
   },
 

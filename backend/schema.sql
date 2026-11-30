@@ -10,7 +10,9 @@ CREATE TABLE IF NOT EXISTS students (
   standard         TEXT        NOT NULL,
   monthly_fee      INTEGER     NOT NULL,
   total_annual_fee INTEGER     NOT NULL,
-  academic_year    TEXT        NOT NULL DEFAULT '2025-26'
+  academic_year    TEXT        NOT NULL DEFAULT '2025-26',
+  joining_month    TEXT        NOT NULL DEFAULT 'June',
+  ending_month     TEXT        NOT NULL DEFAULT 'March'
 );
 
 -- Payments table

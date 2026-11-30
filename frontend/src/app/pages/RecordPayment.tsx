@@ -63,6 +63,13 @@ export function RecordPayment() {
     ? selectedStudent.balance
     : 0;
 
+  const applicableMonths = selectedStudent
+    ? selectedStudent.applicable_months ??
+      (selectedStudent.monthly_fee > 0
+        ? Math.round(selectedStudent.total_annual_fee / selectedStudent.monthly_fee)
+        : 10)
+    : 10;
+
   const monthsSettled = selectedStudent
     ? Math.floor(selectedStudent.total_paid / selectedStudent.monthly_fee)
     : 0;
@@ -159,7 +166,9 @@ export function RecordPayment() {
                   <>
                     {isFullyPaid ? (
                       <div className="mb-6 bg-[#d4f5e2] text-[#1a8a4a] px-4 py-3 rounded-lg">
-                        This student's fee is completely paid ✅
+                        {selectedStudent.ending_month && selectedStudent.ending_month !== 'March'
+                          ? `This student's fee (till ${selectedStudent.ending_month}) is completely paid ✅`
+                          : "This student's fee is completely paid ✅"}
                       </div>
                     ) : (
                       <div className="mb-6 bg-[#eef2f7] rounded-lg p-4">
@@ -191,8 +200,14 @@ export function RecordPayment() {
                           <div className="sm:col-span-2">
                             <p className="text-gray-600 mb-1 m-0">Months Settled</p>
                             <p className="text-[#1a2e4a] font-semibold m-0">
-                              {monthsSettled} / 10
+                              {monthsSettled} / {applicableMonths}
                             </p>
+                            {((selectedStudent.joining_month && selectedStudent.joining_month !== 'June') ||
+                              (selectedStudent.ending_month && selectedStudent.ending_month !== 'March')) && (
+                              <p className="text-xs text-gray-500 mt-1 mb-0">
+                                Fee applicable: {selectedStudent.joining_month || 'June'} – {selectedStudent.ending_month || 'March'} ({applicableMonths} months)
+                              </p>
+                            )}
                           </div>
                         </div>
                       </div>
